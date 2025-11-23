@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Annapurnam | Nourishing Dreams</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Merriweather:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            orange: '#E86A33',
+                            yellow: '#F2C94C',
+                            green: '#27AE60',
+                            dark: '#2C3E50',
+                            cream: '#F9F7F2'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Merriweather', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom Animations */
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
+        }
+        .animate-float {
+            animation: float 4s ease-in-out infinite;
+        }
+        
+        .blob-shape {
+            border-radius: 40% 60% 70% 30% / 40% 50% 60% 50%;
+            transition: all 0.5s ease;
+        }
+        
+        .nav-scrolled {
+            background-color: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            padding-top: 1rem !important;
+            padding-bottom: 1rem !important;
+        }
+
+        html { scroll-behavior: smooth; }
+
+        /* Custom Range Slider Styling */
+        input[type=range] {
+            -webkit-appearance: none; 
+            background: transparent; 
+        }
+        
+        input[type=range]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            height: 24px;
+            width: 24px;
+            border-radius: 50%;
+            background: #E86A33;
+            cursor: pointer;
+            margin-top: -10px; 
+            box-shadow: 0 0 0 4px rgba(232, 106, 51, 0.2);
+        }
+
+        input[type=range]::-webkit-slider-runnable-track {
+            width: 100%;
+            height: 4px;
+            cursor: pointer;
+            background: #ddd;
+            border-radius: 2px;
+        }
+
+        .toggle-checkbox:checked {
+            right: 0;
+            border-color: #27AE60;
+        }
+        .toggle-checkbox:checked + .toggle-label {
+            background-color: #27AE60;
+        }
+    </style>
+</head>
+<body class="bg-brand-cream text-gray-800 font-sans antialiased overflow-x-hidden">
+
+    <!-- Navigation -->
+    <nav id="navbar" class="fixed w-full z-50 transition-all duration-300 px-6 py-6 bg-transparent">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            <div class="flex items-center gap-2">
+                <div class="w-10 h-10 bg-brand-orange rounded-full flex items-center justify-center text-white text-xl">
+                    <i class="fa-solid fa-bowl-food"></i>
+                </div>
+                <span class="text-2xl font-serif font-bold text-brand-dark tracking-tight">Annapurnam</span>
+            </div>
+            
+            <div class="hidden md:flex items-center gap-8">
+                <a href="#impact" class="font-medium hover:text-brand-orange transition">Impact</a>
+                <a href="#mission" class="font-medium hover:text-brand-orange transition">Our Mission</a>
+                <a href="#financials" class="font-medium hover:text-brand-orange transition">Transparency</a>
+                <a href="#donate" class="bg-brand-orange text-white px-6 py-2.5 rounded-full font-bold shadow-lg hover:bg-orange-600 hover:shadow-xl transition transform hover:-translate-y-0.5">
+                    Donate Now <i class="fa-solid fa-heart ml-1"></i>
+                </a>
+            </div>
+
+            <button onclick="toggleMenu()" class="md:hidden text-2xl text-brand-dark">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+        </div>
+        
+        <div id="mobile-menu" class="hidden md:hidden absolute top-full left-0 w-full bg-white shadow-lg p-6 flex-col gap-4">
+            <a href="#impact" class="block font-medium py-2 border-b">Impact</a>
+            <a href="#mission" class="block font-medium py-2 border-b">Mission</a>
+            <a href="#financials" class="block font-medium py-2 border-b">Transparency</a>
+            <a href="#donate" class="block bg-brand-orange text-white text-center py-3 rounded-lg font-bold mt-2">Donate Now</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="relative min-h-screen flex items-center justify-center overflow-hidden pt-20">
+        <div class="absolute top-0 right-0 w-2/3 h-full bg-orange-100 opacity-40 blob-shape translate-x-1/4 -translate-y-1/4"></div>
+        <div class="absolute bottom-0 left-0 w-1/2 h-2/3 bg-yellow-100 opacity-40 blob-shape -translate-x-1/4 translate-y-1/4"></div>
+
+        <div class="container max-w-7xl mx-auto px-6 relative z-10 grid md:grid-cols-2 gap-12 items-center">
+            <div class="space-y-6 animate-fade-in-up">
+                <div class="inline-block bg-orange-100 text-brand-orange px-4 py-1 rounded-full text-sm font-bold tracking-wide uppercase mb-2">
+                    <i class="fa-solid fa-award mr-2"></i> Govt Recognized NGO
+                </div>
+                <h1 class="text-5xl md:text-6xl font-serif font-bold leading-tight text-brand-dark">
+                    Ending Classroom Hunger, <br>
+                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-orange to-red-500">Fueling Education.</span>
+                </h1>
+                <p class="text-lg text-gray-600 leading-relaxed max-w-lg">
+                    Empty stomachs cannot learn. We provide nutritious mid-day meals to underprivileged children in government schools, ensuring no child drops out due to hunger.
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4 pt-4">
+                    <a href="#donate" class="px-8 py-4 bg-brand-orange text-white rounded-lg font-bold text-lg shadow-lg hover:bg-orange-600 transition text-center">
+                        Sponsor a Meal (₹20)
+                    </a>
+                    <a href="#mission" class="px-8 py-4 bg-white border-2 border-gray-200 text-brand-dark rounded-lg font-bold text-lg hover:border-brand-orange hover:text-brand-orange transition text-center flex items-center justify-center gap-2">
+                        <i class="fa-regular fa-circle-play"></i> Watch Our Story
+                    </a>
+                </div>
+            </div>
+            
+            <div class="relative">
+                <div class="relative z-10 rounded-2xl overflow-hidden shadow-2xl transform rotate-2 hover:rotate-0 transition duration-500">
+                    <img src="https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="Happy children eating" class="w-full h-[500px] object-cover hover:scale-105 transition duration-700">
+                    
+                    <div class="absolute bottom-6 left-6 bg-white p-4 rounded-xl shadow-xl animate-float max-w-xs">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 bg-green-100 rounded-full flex items-center justify-center text-brand-green">
+                                <i class="fa-solid fa-check"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs text-gray-500 font-bold uppercase">Today's Impact</p>
+                                <p class="text-brand-dark font-bold">12,450 Meals Served</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="absolute -top-4 -right-4 w-24 h-24 opacity-20" style="background-image: radial-gradient(#E86A33 2px, transparent 2px); background-size: 10px 10px;"></div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Impact Statistics Section -->
+    <section id="impact" class="py-20 bg-brand-dark text-white relative overflow-hidden">
+        <div class="container max-w-7xl mx-auto px-6 relative z-10">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-serif font-bold mb-4">The Reality & Our Response</h2>
+                <p class="text-gray-400 max-w-2xl mx-auto">While India grows, malnutrition remains a silent crisis.</p>
+            </div>
+
+            <div class="grid md:grid-cols-4 gap-8 text-center">
+                <div class="p-6 border border-gray-700 rounded-2xl hover:border-brand-orange transition duration-300 group">
+                    <div class="text-4xl font-bold text-brand-orange mb-2 counter" data-target="32">0</div>
+                    <div class="text-sm font-bold uppercase tracking-wider text-gray-400 mb-2">% Children Malnourished</div>
+                </div>
+                <div class="p-6 border border-gray-700 rounded-2xl hover:border-brand-orange transition duration-300 group">
+                    <div class="text-4xl font-bold text-brand-yellow mb-2 counter" data-target="85">0</div>
+                    <div class="text-sm font-bold uppercase tracking-wider text-gray-400 mb-2">Govt Schools Served</div>
+                </div>
+                <div class="p-6 border border-gray-700 rounded-2xl hover:border-brand-orange transition duration-300 group">
+                    <div class="text-4xl font-bold text-brand-green mb-2 counter" data-target="2500000">0</div>
+                    <div class="text-sm font-bold uppercase tracking-wider text-gray-400 mb-2">Meals Provided</div>
+                </div>
+                <div class="p-6 border border-gray-700 rounded-2xl hover:border-brand-orange transition duration-300 group">
+                    <div class="text-4xl font-bold text-white mb-2 counter" data-target="15">0</div>
+                    <div class="text-sm font-bold uppercase tracking-wider text-gray-400 mb-2">Awards Received</div>
+                </div>
+            </div>
+        </div>
+        <div class="absolute bottom-0 left-0 w-full overflow-hidden leading-none rotate-180">
+            <svg class="relative block w-[calc(100%+1.3px)] h-[60px]" data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120" preserveAspectRatio="none">
+                <path d="M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V0H0V27.35A600.21,600.21,0,0,0,321.39,56.44Z" class="fill-brand-cream"></path>
+            </svg>
+        </div>
+    </section>
+
+    <!-- Mission Section -->
+    <section id="mission" class="py-20 bg-brand-cream">
+        <div class="container max-w-7xl mx-auto px-6">
+            <div class="flex flex-col md:flex-row gap-12 items-center">
+                <div class="md:w-1/2">
+                    <img src="https://images.unsplash.com/photo-1509099836639-18ba1795216d?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Cooking food" class="rounded-3xl shadow-2xl">
+                </div>
+                <div class="md:w-1/2 space-y-6">
+                    <h2 class="text-3xl md:text-4xl font-serif font-bold text-brand-dark">More Than Just a Meal</h2>
+                    <p class="text-gray-600 text-lg">We believe food is the entry point to education. By guaranteeing a hot, hygienic meal, we ensure parents send their children to school instead of work.</p>
+                    
+                    <div class="space-y-4 mt-6">
+                        <div class="flex gap-4 items-start">
+                            <div class="bg-brand-orange bg-opacity-10 p-3 rounded-lg text-brand-orange text-xl">
+                                <i class="fa-solid fa-utensils"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-lg">Hygiene First Kitchens</h4>
+                                <p class="text-sm text-gray-500">ISO certified centralized kitchens ensuring 100% safety.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Financial Transparency -->
+    <section id="financials" class="py-20 bg-brand-cream border-t border-gray-200">
+        <div class="container max-w-4xl mx-auto px-6">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-serif font-bold text-brand-dark">Where Does Your Money Go?</h2>
+                <p class="text-gray-600 mt-2">We maintain absolute transparency.</p>
+            </div>
+            <div class="bg-white p-8 rounded-2xl shadow-lg">
+                <div class="mb-6">
+                    <div class="flex justify-between mb-2">
+                        <span class="font-bold text-gray-700">Food Procurement & Cooking</span>
+                        <span class="font-bold text-brand-orange">85%</span>
+                    </div>
+                    <div class="w-full bg-gray-200 rounded-full h-4">
+                        <div class="bg-brand-orange h-4 rounded-full progress-fill" style="width: 85%"></div>
+                    </div>
+                </div>
+                <div class="mb-6">
+                    <div class="flex justify-between mb-2">
+                        <span class="font-bold text-gray-700">Logistics & Distribution</span>
+                        <span class="font-bold text-brand-yellow">10%</span>
+                    </div>
+                    <div class="w-full bg-gray-200 rounded-full h-4">
+                        <div class="bg-brand-yellow h-4 rounded-full progress-fill" style="width: 10%"></div>
+                    </div>
+                </div>
+                <div class="mb-2">
+                    <div class="flex justify-between mb-2">
+                        <span class="font-bold text-gray-700">Administration</span>
+                        <span class="font-bold text-brand-dark">5%</span>
+                    </div>
+                    <div class="w-full bg-gray-200 rounded-full h-4">
+                        <div class="bg-brand-dark h-4 rounded-full progress-fill" style="width: 5%"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- IMPACT CALCULATOR / DONATE SECTION -->
+    <section id="donate" class="py-24 bg-gradient-to-br from-brand-orange to-red-500 text-white text-center relative overflow-hidden">
+        <div class="absolute inset-0 opacity-10 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')]"></div>
+        
+        <div class="container max-w-5xl mx-auto px-6 relative z-10">
+            <h2 class="text-4xl md:text-5xl font-serif font-bold mb-6">Hunger Doesn't Wait.</h2>
+            <p class="text-xl opacity-90 mb-10">See exactly how your contribution changes lives.</p>
+            
+            <div class="flex flex-col lg:flex-row gap-8 items-start">
+                
+                <!-- Calculator Card -->
+                <div class="w-full lg:w-2/3 bg-white rounded-2xl p-8 shadow-2xl text-brand-dark text-left">
+                    
+                    <!-- Amount Selection -->
+                    <div class="mb-8">
+                        <label class="block text-gray-500 font-bold text-sm uppercase tracking-wide mb-4">Choose Donation Amount (₹)</label>
+                        
+                        <!-- Range Slider -->
+                        <div class="relative mb-6">
+                            <input type="range" min="100" max="25000" value="1200" step="100" class="w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer" id="donationRange">
+                        </div>
+
+                        <!-- Preset Buttons & Input -->
+                        <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
+                            <button onclick="setAmount(500)" class="preset-btn border border-gray-300 py-2 rounded hover:bg-orange-50 font-medium transition">₹500</button>
+                            <button onclick="setAmount(1200)" class="preset-btn border-2 border-brand-orange bg-orange-50 text-brand-orange font-bold py-2 rounded transition">₹1,200</button>
+                            <button onclick="setAmount(5000)" class="preset-btn border border-gray-300 py-2 rounded hover:bg-orange-50 font-medium transition">₹5,000</button>
+                            <div class="relative">
+                                <span class="absolute left-3 top-2 text-gray-400">₹</span>
+                                <input type="number" id="amountInput" value="1200" class="w-full border border-gray-300 py-2 pl-8 pr-2 rounded font-bold focus:outline-none focus:border-brand-orange">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Dynamic Impact Display -->
+                    <div class="bg-brand-cream rounded-xl p-6 border border-orange-100 flex flex-col md:flex-row items-center justify-between gap-6">
+                        <div class="text-center md:text-left">
+                            <p class="text-sm text-gray-500 uppercase font-bold mb-1">Your Impact</p>
+                            <h3 class="text-3xl font-serif font-bold text-brand-orange"><span id="mealCount">60</span> Hot Meals</h3>
+                        </div>
+                        <div class="hidden md:block h-12 w-px bg-gray-300"></div>
+                        <div class="text-center md:text-left">
+                            <p class="text-sm text-gray-500 uppercase font-bold mb-1">Equivalent To</p>
+                            <p class="font-medium text-gray-700"><i class="fa-solid fa-child-reaching text-brand-green mr-2"></i>Feeding <span id="childCount" class="font-bold text-brand-dark">1 child</span> for <span id="durationText">2 months</span></p>
+                        </div>
+                    </div>
+
+                    <!-- Tax Saver Toggle -->
+                    <div class="mt-6 flex items-center justify-between bg-gray-50 p-3 rounded-lg">
+                        <div class="flex items-center gap-2">
+                            <i class="fa-solid fa-file-invoice-dollar text-brand-dark"></i>
+                            <span class="text-sm font-bold text-gray-600">80G Tax Exemption Benefit (50%)</span>
+                        </div>
+                        <div class="relative inline-block w-10 mr-2 align-middle select-none transition duration-200 ease-in">
+                            <input type="checkbox" name="toggle" id="taxToggle" class="toggle-checkbox absolute block w-6 h-6 rounded-full bg-white border-4 appearance-none cursor-pointer"/>
+                            <label for="taxToggle" class="toggle-label block overflow-hidden h-6 rounded-full bg-gray-300 cursor-pointer"></label>
+                        </div>
+                    </div>
+                    <div id="taxMessage" class="hidden mt-2 text-right text-xs text-green-600 font-bold">
+                        Effective cost to you: ₹<span id="effectiveCost">600</span>
+                    </div>
+
+                </div>
+
+                <!-- Checkout/Summary Side -->
+                <div class="w-full lg:w-1/3 bg-brand-dark rounded-2xl p-8 shadow-2xl text-white text-left flex flex-col h-full justify-between">
+                    <div>
+                        <h3 class="text-xl font-bold mb-4">Donation Summary</h3>
+                        <div class="space-y-4 text-sm text-gray-300">
+                            <div class="flex justify-between border-b border-gray-600 pb-2">
+                                <span>Cause</span>
+                                <span>Mid-day Meals</span>
+                            </div>
+                            <div class="flex justify-between border-b border-gray-600 pb-2">
+                                <span>Donation</span>
+                                <span class="font-bold text-white">₹<span id="summaryAmount">1,200</span></span>
+                            </div>
+                            <p class="text-xs text-gray-400 mt-2">
+                                <i class="fa-solid fa-shield-halved mr-1"></i> Secure SSL Payment.
+                            </p>
+                        </div>
+                    </div>
+                    
+                    <button class="w-full bg-brand-orange text-white py-4 rounded-lg font-bold text-lg hover:bg-orange-600 transition mt-8 shadow-lg transform hover:scale-105">
+                        Proceed to Pay
+                    </button>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-brand-dark text-white pt-16 pb-8">
+        <div class="container max-w-7xl mx-auto px-6">
+            <div class="grid md:grid-cols-4 gap-12 mb-12">
+                <div class="col-span-1 md:col-span-2">
+                    <div class="flex items-center gap-2 mb-4">
+                        <div class="w-8 h-8 bg-brand-orange rounded-full flex items-center justify-center text-white text-sm">
+                            <i class="fa-solid fa-bowl-food"></i>
+                        </div>
+                        <span class="text-xl font-serif font-bold">Annapurnam</span>
+                    </div>
+                    <p class="text-gray-400 mb-6 max-w-sm">
+                        A Section 8 Non-Profit Organization dedicated to eradicating malnutrition in India.
+                    </p>
+                    <div class="flex gap-4">
+                        <a href="#" class="w-10 h-10 rounded-full bg-gray-700 flex items-center justify-center hover:bg-brand-orange transition"><i class="fa-brands fa-facebook-f"></i></a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-gray-700 flex items-center justify-center hover:bg-brand-orange transition"><i class="fa-brands fa-instagram"></i></a>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="font-bold text-lg mb-4">Quick Links</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="#" class="hover:text-white transition">About Us</a></li>
+                        <li><a href="#" class="hover:text-white transition">Our Impact</a></li>
+                        <li><a href="#" class="hover:text-white transition">Financials</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-bold text-lg mb-4">Contact</h4>
+                    <ul class="space-y-3 text-gray-400">
+                        <li class="flex items-start gap-3">
+                            <i class="fa-solid fa-location-dot mt-1"></i>
+                            <span>New Delhi - 110016</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i class="fa-solid fa-envelope"></i>
+                            <span>hello@annapurnam.org</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-gray-700 pt-8 text-center text-gray-500 text-sm">
+                &copy; 2024 Annapurnam Foundation. All Rights Reserved.
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Navbar & Mobile Menu
+        window.addEventListener('scroll', () => {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) navbar.classList.add('nav-scrolled');
+            else navbar.classList.remove('nav-scrolled');
+        });
+        function toggleMenu() {
+            document.getElementById('mobile-menu').classList.toggle('hidden');
+        }
+
+        // Animated Number Counters
+        const counters = document.querySelectorAll('.counter');
+        let hasAnimated = false;
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting && !hasAnimated) {
+                    counters.forEach(counter => {
+                        const target = +counter.getAttribute('data-target');
+                        const increment = target / 100;
+                        const updateCount = () => {
+                            const count = +counter.innerText.replace(/,/g, '');
+                            if(count < target) {
+                                counter.innerText = Math.ceil(count + increment).toLocaleString();
+                                setTimeout(updateCount, 20);
+                            } else {
+                                counter.innerText = (target > 1000000) ? (target / 1000000).toFixed(1) + 'M+' : target.toLocaleString() + '+';
+                            }
+                        }
+                        updateCount();
+                    });
+                    hasAnimated = true;
+                }
+            });
+        }, { threshold: 0.5 });
+        observer.observe(document.getElementById('impact'));
+
+        // --- IMPACT CALCULATOR LOGIC ---
+        const rangeInput = document.getElementById('donationRange');
+        const numberInput = document.getElementById('amountInput');
+        const mealCountDisplay = document.getElementById('mealCount');
+        const childCountDisplay = document.getElementById('childCount');
+        const durationTextDisplay = document.getElementById('durationText');
+        const summaryAmountDisplay = document.getElementById('summaryAmount');
+        const presetBtns = document.querySelectorAll('.preset-btn');
+        const taxToggle = document.getElementById('taxToggle');
+        const taxMessage = document.getElementById('taxMessage');
+        const effectiveCostDisplay = document.getElementById('effectiveCost');
+
+        const costPerMeal = 20;
+
+        function updateCalculations(amount) {
+            // Update inputs
+            rangeInput.value = amount;
+            numberInput.value = amount;
+            summaryAmountDisplay.innerText = parseInt(amount).toLocaleString();
+
+            // Math
+            const meals = Math.floor(amount / costPerMeal);
+            mealCountDisplay.innerText = meals.toLocaleString();
+
+            // Context Logic (approx 600/month per child for meals)
+            // Logic: If 20rs/meal. 30 days = 600rs.
+            let children = 0;
+            let duration = "";
+
+            if (amount < 600) {
+                childCountDisplay.innerText = "1 child";
+                const days = Math.floor(amount / 20);
+                durationTextDisplay.innerText = days + " days";
+            } else {
+                const months = amount / 600;
+                if (months < 12) {
+                    childCountDisplay.innerText = "1 child";
+                    durationTextDisplay.innerText = Math.floor(months) + " months";
+                } else {
+                    const years = months / 10; // Academic year approx 10 months
+                    const kids = Math.floor(years);
+                    childCountDisplay.innerText = kids + " children";
+                    durationTextDisplay.innerText = "1 academic year";
+                    
+                    if(kids < 1) { // Fallback for edge cases
+                         childCountDisplay.innerText = "1 child";
+                         durationTextDisplay.innerText = "1 academic year";
+                    }
+                }
+            }
+
+            // Update Tax Info
+            if(taxToggle.checked) {
+                effectiveCostDisplay.innerText = (amount / 2).toLocaleString();
+            }
+
+            // Update Button Styles
+            presetBtns.forEach(btn => {
+                const btnAmount = parseInt(btn.innerText.replace(/[^0-9]/g, ''));
+                if (btnAmount == amount) {
+                    btn.classList.remove('border-gray-300', 'hover:bg-orange-50');
+                    btn.classList.add('border-2', 'border-brand-orange', 'bg-orange-50', 'text-brand-orange', 'font-bold');
+                } else {
+                    btn.classList.add('border-gray-300', 'hover:bg-orange-50');
+                    btn.classList.remove('border-2', 'border-brand-orange', 'bg-orange-50', 'text-brand-orange', 'font-bold');
+                }
+            });
+        }
+
+        function setAmount(amount) {
+            updateCalculations(amount);
+        }
+
+        // Event Listeners
+        rangeInput.addEventListener('input', (e) => updateCalculations(e.target.value));
+        numberInput.addEventListener('input', (e) => updateCalculations(e.target.value));
+        
+        taxToggle.addEventListener('change', (e) => {
+            if(e.target.checked) {
+                taxMessage.classList.remove('hidden');
+                effectiveCostDisplay.innerText = (numberInput.value / 2).toLocaleString();
+            } else {
+                taxMessage.classList.add('hidden');
+            }
+        });
+
+        // Initialize
+        updateCalculations(1200);
+
+    </script>
+</body>
+</html>
